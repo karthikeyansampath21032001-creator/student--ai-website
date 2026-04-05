@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Assistant AI</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            color: white;
+        }
+
+        .container {
+            margin-top: 20px;
+        }
+
+        .box {
+            background: white;
+            color: black;
+            padding: 20px;
+            margin: 15px;
+            border-radius: 15px;
+            display: inline-block;
+            width: 250px;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 10px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🤖 Student Assistant AI</h1>
+
+<div class="container">
+
+    <!-- Doubt Solving -->
+    <div class="box">
+        <h3>Doubt Solving</h3>
+        <input type="text" id="doubt" placeholder="Enter doubt"><br>
+        <button onclick="solveDoubt()">Submit</button>
+        <p id="answer"></p>
+    </div>
+
+    <!-- Quiz -->
+    <div class="box">
+        <h3>Quiz</h3>
+        <button onclick="startQuiz()">Start Quiz</button>
+        <p id="quiz"></p>
+    </div>
+
+    <!-- Notes Summary -->
+    <div class="box">
+        <h3>Notes Summary</h3>
+        <input type="text" id="notes" placeholder="Enter notes"><br>
+        <button onclick="summary()">Summarize</button>
+        <p id="result"></p>
+    </div>
+
+    <!-- Time Table -->
+    <div class="box">
+        <h3>Time Table</h3>
+        <button onclick="showTable()">Show</button>
+        <p id="table"></p>
+    </div>
+
+    <!-- Performance -->
+    <div class="box">
+        <h3>Performance</h3>
+        <button onclick="showPerformance()">Check</button>
+        <p id="performance"></p>
+    </div>
+
+</div>
+
+<script>
+
+// Doubt Solving
+function solveDoubt() {
+    let doubt = document.getElementById("doubt").value;
+
+    if(doubt.toLowerCase().includes("od")) {
+        document.getElementById("answer").innerText =
+        "Organizational Development improves company performance.";
+    } else {
+        document.getElementById("answer").innerText =
+        "Answer not found";
+    }
+}
+
+// Quiz
+function startQuiz() {
+    let score = 0;
+
+    let q1 = prompt("What is AI?");
+    if(q1.toLowerCase() == "artificial intelligence") score++;
+
+    let q2 = prompt("What is ML?");
+    if(q2.toLowerCase() == "machine learning") score++;
+
+    let q3 = prompt("What is HR?");
+    if(q3.toLowerCase() == "human resource") score++;
+
+    document.getElementById("quiz").innerText =
+    "Score: " + score + "/3";
+}
+
+// Notes Summary
+function summary() {
+    let notes = document.getElementById("notes").value;
+    document.getElementById("result").innerText =
+    notes.substring(0, 50) + "...";
+}
+
+// Time Table
+function showTable() {
+    document.getElementById("table").innerText =
+    "Mon: HR | Tue: Operations | Wed: Finance | Thu: Marketing | Fri: IT";
+}
+
+// Performance
+function showPerformance() {
+    document.getElementById("performance").innerText =
+    "Average: 62 | HR: Improve | Finance: Good | Marketing: Good | Operations: Improve | IT: Good";
+}
+
+</script>
+
+</body>
+</html>
